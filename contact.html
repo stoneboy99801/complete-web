@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link rel="stylesheet" href="web.css">
+</head>
+<body>
+        <div class="container">
+         <div class="sidebar-manue">
+  <!-- Hidden Checkbox -->
+  <input type="checkbox" id="menu-toggle">
+  <!-- Hamburger Icon -->
+  <label for="menu-toggle" class="menu-icon">&#9776;</label>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <!-- Close Button -->
+    <label for="menu-toggle" class="close-btn">&times;</label>
+    <a href="/index.html">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/services.html">Services</a>
+    <a href="/contact.html">Contact</a>
+  </div>
+  </div>
+    <div class="contact-container">
+    <h1>Contact Me For work & General inquries</h1>
+    <form>
+      <div class="mb-3">
+    <label for="clientEmail1" class="form-label-1">Name</label>
+    <input type="text" class="form-control" id="clientname" aria-describedby="emailHelp">
+      </div>
+  <div class="mb-3">
+    <label for="clientEmail1" class="form-label-1">Email address</label>
+    <input type="email" class="form-control" id="clientEmail1" aria-describedby="emailHelp">
+    <div id="emailHelp" class="form-text">We'll never share your email & phone with anyone else.</div>
+  </div>
+  <div class="mb-3">
+    <label for="clientphone" class="form-label-2">Phone</label>
+    <input type="phone" class="form-control" id="clientphone">
+  </div>
+  <div class="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+    <label class="form-check-label" for="exampleCheck1">I want you to work on a project with me</label>
+  </div>
+   <div class="mb-3">
+    <label for="client-inquire" class="form-label-1">Inqurie ?</label>
+   <textarea name="Inqurie ?" id="INQ"></textarea>
+      </div>
+  <div class="button-2">
+  <button type="submit" id="butn" >Submit</button>
+  </div>
+</form>
+</div>
+ <div id="formResult" style="margin-top: 15px; font-weight: bold; color: green;"></div>
+  </div>
+  <script>
+    $(document).ready(function () { 
+$('#butn').click(function(){
+const name = $('#clientname').val().trim();
+const email = $('#clientEmail1').val().trim();
+const phone = $('#clientphone').val().trim();
+if(name === '' || email === '' || phone === ""){
+    $('#formResult').css('color', 'green').html(`✅ Thank you, ${name}! We received your email (${email}).`);
+       
+}
+});
+});
+  </script>
+</body>
+</html>
