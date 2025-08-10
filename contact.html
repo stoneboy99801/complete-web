@@ -54,18 +54,26 @@
 </div>
  <div id="formResult" style="margin-top: 15px; font-weight: bold; color: green;"></div>
   </div>
+    
+  <!-- ✅ jQuery Validation Script -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script>
-    $(document).ready(function () { 
-$('#butn').click(function(){
-const name = $('#clientname').val().trim();
-const email = $('#clientEmail1').val().trim();
-const phone = $('#clientphone').val().trim();
-if(name === '' || email === '' || phone === ""){
-    $('#formResult').css('color', 'green').html(`✅ Thank you, ${name}! We received your email (${email}).`);
-       
-}
-});
-});
+    $(document).ready(function () {
+      $("form").on("submit", function (e) {
+        let name = $("#clientname").val().trim();
+        let email = $("#clientEmail1").val().trim();
+        let phone = $("#clientphone").val().trim();
+        let inquiry = $("#INQ ").val().trim();
+
+        if (name === "" || email === "" || phone === "" || inquiry === "") {
+          alert("Please fill out all the required fields!");
+          e.preventDefault(); // Stop form submission
+        }
+      });
+    });
   </script>
+   <div class="fotter">
+        <footer>@2025 copy rigth portfolio</footer>
+    </div>
 </body>
 </html>
